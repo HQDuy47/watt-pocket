@@ -1,0 +1,9 @@
+{
+  "name": "Tính tiền điện",
+  "short_name": "Tiền điện",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#f5b301",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

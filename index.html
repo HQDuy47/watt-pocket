@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5b301">
+<title>Tiền điện</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 480px; padding: 16px; background: #fafafa; color: #222; }
+  h1 { font-size: 1.4rem; margin: 0 0 12px; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  label.btn, button { display: block; text-align: center; padding: 12px; border-radius: 10px; border: 0; background: #f5b301; color: #222; font: inherit; font-weight: 600; cursor: pointer; }
+  button.phu { background: #e5e5e5; }
+  input[type=file] { display: none; }
+  input[type=number] { width: 100%; box-sizing: border-box; padding: 10px; font-size: 1.2rem; border: 1px solid #ccc; border-radius: 8px; }
+  .field { margin: 12px 0; }
+  .field span { display: block; font-size: .9rem; color: #555; }
+  img { max-width: 100%; border-radius: 8px; margin-top: 12px; }
+  #trangThai { color: #555; min-height: 1.5em; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  td { padding: 4px 0; border-bottom: 1px solid #eee; }
+  td:last-child { text-align: right; }
+  .tong { font-size: 1.5rem; font-weight: 700; margin: 12px 0; }
+</style>
+</head>
+<body>
+<h1>⚡ Tính tiền điện</h1>
+
+<div class="row">
+  <label class="btn">📷 Chụp đồng hồ<input id="chup" type="file" accept="image/*" capture="environment"></label>
+  <label class="btn">🖼️ Chọn ảnh<input id="tai" type="file" accept="image/*"></label>
+</div>
+<img id="anh" hidden alt="Ảnh đồng hồ điện">
+<p id="trangThai" aria-live="polite"></p>
+
+<div class="field"><span>Chỉ số kỳ trước (kWh)</span><input id="cu" type="number" inputmode="numeric" min="0"></div>
+<div class="field"><span>Chỉ số hiện tại (kWh), kiểm tra lại số đọc từ ảnh</span><input id="moi" type="number" inputmode="numeric" min="0"></div>
+<div class="field"><span>Thuế VAT (%)</span><input id="vat" type="number" inputmode="decimal" min="0" value="8"></div>
+
+<div id="ketQua"></div>
+<button id="luu" class="phu" hidden>Lưu chỉ số hiện tại làm kỳ trước</button>
+
+<script src="calc.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
