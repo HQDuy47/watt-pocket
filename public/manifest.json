@@ -1,6 +1,6 @@
 {
-  "name": "Tính tiền điện",
-  "short_name": "Tiền điện",
+  "name": "Watt Pocket",
+  "short_name": "Watt Pocket",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#fafafa",

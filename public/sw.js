@@ -1,12 +1,12 @@
-const CACHE = 'tien-dien-v1';
-const VO = ['./', 'index.html', 'app.js', 'calc.js', 'manifest.json', 'icon.svg'];
+const CACHE = 'watt-pocket-v3';
+const SHELL = ['/', '/manifest.json', '/icon.svg'];
 
-self.oninstall = (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(VO)));
+self.oninstall = (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
 self.onactivate = (e) => e.waitUntil(
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
 );
 
-// Mạng trước, lỗi mạng thì lấy bản đã lưu; Tesseract tải từ CDN cũng được lưu lại cho lần sau.
+// Network first, cache as fallback; hashed JS/CSS and Tesseract from the CDN get cached on first load.
 self.onfetch = (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(

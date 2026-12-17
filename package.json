@@ -1,0 +1,20 @@
+{
+  "name": "watt-pocket",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node src/features/billing/calc.test.js"
+  },
+  "dependencies": {
+    "tesseract.js": "^7.0.0",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.4"
+  },
+  "packageManager": "pnpm@10.27.0"
+}
