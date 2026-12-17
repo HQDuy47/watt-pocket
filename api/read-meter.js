@@ -3,11 +3,12 @@
 const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 const MAX_BYTES = 4 * 1024 * 1024; // Vercel caps request bodies at 4.5 MB
 
-const PROMPT = `This is a photo of an electricity meter. Reply with the kWh reading only:
-- the whole-number digits of the counter, including leading zeros;
-- leave out decimal digits (often in a red box or marked 1/10), serial numbers and any other labels;
-- if a wheel sits between two digits, use the lower one.
-Reply with the digits and nothing else, or NONE if you cannot find the reading.`;
+// Tested on ten real photos of the landlord's meters: this wording stopped the red tenths wheel being read in (6/10 to 8/10).
+const PROMPT = `This photo shows an electricity meter, often small in the frame. Find its kWh counter: a row of number wheels in a window, usually white digits on black.
+The last wheel on the right is the tenths: it sits in a red box or under a "1/10" mark. Leave it out.
+Leave out serial numbers ("Số SX"), model numbers, dates and any other printed text.
+If a wheel sits between two digits, use the lower one.
+Reply with only the whole-number digits of the counter, leading zeros included, or NONE.`;
 
 export async function POST(request) {
   const type = request.headers.get('content-type') || '';
