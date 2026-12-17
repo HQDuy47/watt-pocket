@@ -1,0 +1,23 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "broadside",
+  "axes": "light/display-condensed/warm",
+  "nav": "top bar, wordmark alone",
+  "footer": "none",
+  "imagery": "the user meter photo",
+  "photos": [],
+  "signature": "the bill with the total fitted in vermilion Six Caps",
+  "sections": [
+   "capture",
+   "readings",
+   "bill"
+  ],
+  "waived": [],
+  "prompt": "electricity bill calculator from a photo of the meter",
+  "date": "2026-12-17"
+ }
+]

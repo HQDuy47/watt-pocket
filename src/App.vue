@@ -9,15 +9,30 @@ const onRead = (n) => (current.value = n);
 </script>
 
 <template>
-  <h1>⚡ Electricity bill</h1>
-  <MeterCapture @read="onRead" />
-  <ReadingForm>
-    <BillResult />
-  </ReadingForm>
+  <header class="bar">
+    <div class="wrap">
+      <span class="wordmark head-slab">Watt Pocket</span>
+    </div>
+  </header>
+  <main class="wrap screen">
+    <h1 class="visually-hidden">Electricity bill</h1>
+    <section class="reading" aria-label="Meter reading">
+      <MeterCapture @read="onRead" />
+      <ReadingForm />
+    </section>
+    <BillResult class="bill" />
+  </main>
 </template>
 
-<style>
-body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 480px; padding: 16px; background: #fafafa; color: #222; }
-h1 { font-size: 1.4rem; margin: 0 0 12px; }
-.btn, button { display: block; width: 100%; text-align: center; padding: 12px; border-radius: 10px; border: 0; background: #f5b301; color: #222; font: inherit; font-weight: 600; cursor: pointer; }
+<style scoped>
+.wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: var(--space-md); }
+.bar { border-bottom: var(--rule-hair) solid var(--color-ink); }
+.bar .wrap { display: flex; align-items: center; min-height: 64px; }
+.wordmark { font-size: var(--text-xl); }
+.screen { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-block: var(--space-lg) var(--space-2xl); }
+.reading { display: grid; gap: var(--space-lg); align-content: start; min-width: 0; }
+@media (min-width: 60rem) {
+  .wrap { padding-inline: var(--space-xl); }
+  .screen { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); padding-block: var(--space-xl) var(--space-3xl); }
+}
 </style>

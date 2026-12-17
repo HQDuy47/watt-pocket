@@ -1,0 +1,21 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: Broadside (deal 1/3, seed electricity-bill-calculator-from-930c·31bd1be4·2026-12-17·r0) · redesign: full
+ * nav: top bar, the wordmark alone over a hair rule · signature: the bill, tiers as particulars under a five-point rule and the total fitted in vermilion Six Caps · states: empty, reading, read, unreadable, offline, error, saved · broadside: bill
+ * axes: light/display-condensed/warm · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: E, fitted lines are sized from the figure's length rather than measured; checked at 375 and 1440 */
+/* Hallmark · answered F3 · the wordmark and the bill head are one or two words and cannot wrap */
+/* Hallmark · dismissed 49 · the save label sits on .btn, which sets white-space: nowrap in this file, and fits at 320 */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* Controls shared by the screen: one ink block (the primary), the double-rule frame beside it. */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-frame) solid var(--color-ink); border-radius: 0; background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-sm)/1 var(--font-body); text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn--frame { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 3px var(--color-paper), inset 0 0 0 4px var(--color-ink); }
+.btn--frame:hover { background: var(--color-paper-2); color: var(--color-ink); border-color: var(--color-ink); box-shadow: inset 0 0 0 3px var(--color-paper-2), inset 0 0 0 4px var(--color-ink); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: background-color var(--dur-short) linear; } .btn:active { transform: none; } }
+
+.head-slab { font-family: var(--font-display-2); font-weight: 400; text-transform: uppercase; line-height: 1; letter-spacing: 0; }
+.small { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
