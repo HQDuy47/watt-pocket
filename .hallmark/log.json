@@ -1,5 +1,27 @@
 [
  {
+  "shape": "app screen",
+  "theme": "furrow",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "none",
+  "nav": "sticky app bar",
+  "footer": "docked action bar",
+  "imagery": "user meter photos",
+  "photos": [],
+  "entry": "room list",
+  "fingerprint": "furrow-app-rooms",
+  "sections": [
+   "room list",
+   "room entry card",
+   "settings"
+  ],
+  "signature": "meter notebook card",
+  "waived": [],
+  "prompt": "đổi theme UI luôn",
+  "date": "2026-12-17",
+  "mode": "build"
+ },
+ {
   "mode": "redesign",
   "depth": "full",
   "scope": "app",
